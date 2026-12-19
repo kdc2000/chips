@@ -16,9 +16,8 @@ Chia cost constants:
 
 Per-output minimum cost:
 - CREATE_COIN condition: 1,800,000
-- Output puzzle hash (32 bytes): 32 · 12,000 = 384,000
-- Output amount (up to 8 bytes): 8 · 12,000 = 96,000
-- **Per-output total: ~2,280,000**
+- The serialized condition (51 *puzzle_hash* *amount*) in the list of conditions, about 48 bytes (cons cells, the opcode, a 32-byte puzzle hash and an amount of up to 8 bytes, each with its prefix): 48 · 12,000 = 576,000
+- **Per-output total: ~2,376,000**
 
 Single-spend baseline overhead (from the reference implementation's tests):
 - CLVM execution: ~27,000
@@ -28,11 +27,11 @@ Single-spend baseline overhead (from the reference implementation's tests):
 
 Maximum outputs from a single spend bundle:
 - Available cost: 5,500,000,000 - 6,423,000 = 5,493,577,000
-- Theoretical maximum: floor(5,493,577,000 / 2,280,000) = 2,409
+- Theoretical maximum: floor(5,493,577,000 / 2,376,000) = 2,312
 
-***K*<sub>max</sub> = 2,400**, just under the theoretical maximum for a single spend bundle.
+***K*<sub>max</sub> = 2,400**, a round bound above the most outputs a single spend bundle can create under the mempool limit, so a scanner that stops at *K*<sub>max</sub> misses no output of a standard spend bundle.
 
-The spend bundle cost limit is a mempool policy, not a consensus rule. A farmer could include a spend bundle that uses the full block cost, which would allow about 4,800 outputs. *K*<sub>max</sub> covers the standard mempool case.
+The spend bundle cost limit is a mempool policy, not a consensus rule. A farmer could include a spend bundle that uses the full block cost, which would allow about 4,600 outputs (11,000,000,000 / 2,376,000). *K*<sub>max</sub> covers the standard mempool case.
 
 ## Survey of spend kinds and concurrent-spend cycles (2026-10-05)
 

@@ -35,6 +35,7 @@ The following cases test Extension to CATs and Payments through Settlement Coins
 - A CAT coin spent in the block whose inner puzzle is not the standard puzzle (a settlement coin, for example) is not an eligible spend, and its wrapper is in the block's wrapper list.
 - Without the block's wrapper list a CAT output is missed, and with it every later output of the same spend group to that scan key.
 - A block whose wrapper list holds one asset ID both without and with a revocation hidden puzzle hash lists the wrapper without one first.
+- A coin with puzzle hash wrap(*W*, *h*) for a one-time puzzle hash *h*, created by an XCH coin in a block in which a CAT of that asset is spent: the scanner matches it and continues to *k* + 1, and the wallet does not accept it as received, because its lineage fails.
 
 **Offers**
 - A party to an offer that is paid at a silent payment address finds its payment through the settlement coin at *k* = 0 and its own change at *k* = 1, with the maker paid silently, the taker paid silently, or both.
@@ -42,5 +43,5 @@ The following cases test Extension to CATs and Payments through Settlement Coins
 - The notarized payment of an XCH payment through a settlement coin lists it with a memo list, (*p*, *amount*, ()) or (*p*, *amount*, (*p*)), and that of a CAT payment as (*p*, *amount*, (*p*)). In each case the announcement the party asserts is the one the settlement coin creates when every requested payment is rebuilt with its memo list, as the Chia reference wallet does when it takes an offer; an XCH payment listed as (*p*, *amount*) gives a different announcement.
 
 **Compatibility**
-- A transaction whose eligible spends are all XCH gives the same spend groups, tweak points and detections with or without the Extension to CATs.
-- A scanner without the Extension to CATs finds no payment from a spend group holding both XCH and CAT coins, and a scanner that checks a spend group only against the children of its own coins finds no payment through a settlement coin.
+- A transaction whose eligible spends are all XCH gives the same spend groups, tweak points and detections as it does with every wrapper none and an empty wrapper list.
+- A scanner that leaves CATs out finds no payment from a spend group holding both XCH and CAT coins, and a scanner that checks a spend group only against the children of its own coins finds no payment through a settlement coin.
